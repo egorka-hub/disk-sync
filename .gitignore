@@ -5,7 +5,7 @@ credentials.json
 token.json
 
 # Binaries
-/disk-sync
+/disksync
 /bin/
 *.exe
 
