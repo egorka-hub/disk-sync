@@ -2,16 +2,21 @@ package main
 
 import (
 	"disksync/src/internal/config"
-	"fmt"
+	"disksync/src/internal/lib/logger"
+	"log/slog"
 	"os"
 )
 
+const configPath = "config.yaml"
+
 func main() {
-	cfg, err := config.Load("config.yaml")
+	cfg, err := config.Load(configPath)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to load configuration: %v\n", err)
+		logger.New("local").Error("failed to load configuration", slog.String("error", err.Error()))
 		os.Exit(1)
 	}
 
-	fmt.Printf("Configuration loaded successfully, env: %s\n", cfg.Env)
+	log := logger.New(cfg.Env)
+
+	log.Info("configuration loaded successfully", slog.String("path", configPath))
 }
