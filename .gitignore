@@ -1,0 +1,22 @@
+# Secrets
+config.yaml
+.env
+credentials.json
+token.json
+
+# Binaries
+/disk-sync
+/bin/
+*.exe
+
+# Tests and coverage
+*.test
+*.out
+
+# Logs
+*.log
+
+# IDE and macOS
+.idea/
+.vscode/
+.DS_Store
