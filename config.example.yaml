@@ -1,0 +1,6 @@
+env: "local"
+
+google_drive:
+  client_id: ""
+  client_secret: ""
+  token_path: "token.json"

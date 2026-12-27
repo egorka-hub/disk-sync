@@ -7,7 +7,14 @@ import (
 )
 
 type Config struct {
-	Env string `yaml:"env"`
+	Env         string      `yaml:"env"`
+	GoogleDrive GoogleDrive `yaml:"google_drive"`
+}
+
+type GoogleDrive struct {
+	ClientID     string `yaml:"client_id"`
+	ClientSecret string `yaml:"client_secret"`
+	TokenPath    string `yaml:"token_path"`
 }
 
 func Load(path string) (*Config, error) {
