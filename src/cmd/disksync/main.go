@@ -24,11 +24,23 @@ func main() {
 
 	ctx := context.Background()
 
-	_, err = gdrive.New(ctx, cfg.GoogleDrive.ClientID, cfg.GoogleDrive.ClientSecret, cfg.GoogleDrive.TokenPath)
+	client, err := gdrive.New(ctx, cfg.GoogleDrive.ClientID, cfg.GoogleDrive.ClientSecret, cfg.GoogleDrive.TokenPath)
 	if err != nil {
 		log.Error("failed to authenticate with Google Drive", slog.String("error", err.Error()))
 		os.Exit(1)
 	}
 
 	log.Info("successfully authenticated with Google Drive")
+
+	files, err := client.ListFiles(ctx)
+	if err != nil {
+		log.Error("failed to read Google Drive files", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+
+	log.Info("found Google Drive files", slog.Int("count", len(files)))
+
+	for _, f := range files {
+		log.Info(" - File", slog.String("name", f.Name))
+	}
 }

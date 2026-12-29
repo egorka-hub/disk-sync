@@ -21,7 +21,7 @@ func New(ctx context.Context, clientID, clientSecret, tokenPath string) (*Client
 		ClientID:     clientID,
 		ClientSecret: clientSecret,
 		Endpoint:     google.Endpoint,
-		Scopes:       []string{drive.DriveFileScope},
+		Scopes:       []string{drive.DriveReadonlyScope},
 		RedirectURL:  "http://localhost",
 	}
 
@@ -46,6 +46,15 @@ func New(ctx context.Context, clientID, clientSecret, tokenPath string) (*Client
 	}
 
 	return &Client{service: service}, nil
+}
+
+func (c *Client) ListFiles(ctx context.Context) ([]*drive.File, error) {
+	result, err := c.service.Files.List().PageSize(100).Fields("files(id, name, mimeType)").Context(ctx).Do()
+	if err != nil {
+		return nil, err
+	}
+
+	return result.Files, nil
 }
 
 func loadToken(tokenPath string) (*oauth2.Token, error) {
