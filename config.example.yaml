@@ -4,3 +4,8 @@ google_drive:
   client_id: ""
   client_secret: ""
   token_path: "token.json"
+
+yandex_disk:
+  client_id: ""
+  client_secret: ""
+  token_path: "yandex_token.json"

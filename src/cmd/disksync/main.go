@@ -5,6 +5,7 @@ import (
 	"disksync/src/internal/config"
 	"disksync/src/internal/gdrive"
 	"disksync/src/internal/lib/logger"
+	"disksync/src/internal/ydisk"
 	"log/slog"
 	"os"
 )
@@ -43,4 +44,12 @@ func main() {
 	for _, f := range files {
 		log.Info(" - File", slog.String("name", f.Name))
 	}
+
+	_, err = ydisk.New(ctx, cfg.YandexDisk.ClientID, cfg.YandexDisk.ClientSecret, cfg.YandexDisk.TokenPath)
+	if err != nil {
+		log.Error("failed to authenticate with Yandex Disk", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+
+	log.Info("successfully authenticated with Yandex Disk")
 }
